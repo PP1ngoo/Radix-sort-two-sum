@@ -9,7 +9,7 @@ public:
     vector<int> twoSum(vector<int>& nums, int target) {
         vector<uint32_t> a(nums.size()), b(nums.size());
         array<array<int, 256>, 4> counts{};
-        // Count every byte in one sequential pass.
+        
         for (int i = 0; i < static_cast<int>(nums.size()); ++i) {
             uint32_t key = static_cast<uint32_t>(nums[i]) ^ 0x80000000u;
             a[i] = key;
@@ -18,7 +18,7 @@ public:
         }
         for (unsigned p = 0; p < 4; ++p) {
             auto& offsets = counts[p];
-            // No work is necessary if every key has this same byte.
+            
             if (find(offsets.begin(), offsets.end(), int(nums.size())) != offsets.end())
                 continue;
             int prefix = 0;
@@ -32,7 +32,7 @@ public:
                 b[offsets[(e >> shift) & 255u]++] = e;
             a.swap(b);
         }
-        // Each key is shifted by 2^31, so shift the target by 2^32.
+        
         int i=0,j=int(a.size())-1;
         long long goal=(1LL<<32)+target;
         while(i<j){
